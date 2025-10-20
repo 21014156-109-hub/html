@@ -1,0 +1,193 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShopEase — Single File</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <button id="burger-btn" class="burger" aria-label="Open product sidebar" title="Products">☰</button>
+      <div class="logo"><h1>ShopEase</h1></div>
+      <nav>
+        <ul>
+          <li><a href="#" data-target="home" onclick="showPage('home');return false" class="nav-link">Home</a></li>
+          <li><a href="#" data-target="products" onclick="showPage('products');return false" class="nav-link">Products</a></li>
+          <li><a href="#" data-target="cart" onclick="showPage('cart');return false" class="nav-link">Cart <span class="cart-count">0</span></a></li>
+          <li><a href="#" data-target="contact" onclick="showPage('contact');return false" class="nav-link">Contact</a></li>
+          <li><a href="#" data-target="login" onclick="showPage('login');return false" class="nav-link">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sidebar for quick product list (toggle with burger) -->
+  <aside id="product-sidebar" class="product-sidebar" aria-hidden="true">
+    <div class="sidebar-header">
+      <h3>Categories</h3>
+      <button id="sidebar-close" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+    <div id="sidebar-products" class="sidebar-products"></div>
+  </aside>
+  <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="section active">
+      <div class="hero-banner">
+        <div class="banner-slider">
+          <div class="banner-track">
+            <div class="banner-slide"><img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=800" alt=""></div>
+            <div class="banner-slide"><img src="https://images.pexels.com/photos/1667088/pexels-photo-1667088.jpeg?auto=compress&cs=tinysrgb&w=800" alt=""></div>
+            <div class="banner-slide"><img src="https://images.pexels.com/photos/3738673/pexels-photo-3738673.jpeg?auto=compress&cs=tinysrgb&w=800" alt=""></div>
+          </div>
+        </div>
+        <div class="banner-overlay"><h2>Products Everyone's Talking About</h2></div>
+      </div>
+
+      <section class="featured-products">
+        <div class="container">
+          <h2>Featured Products</h2>
+          <div id="featured-products" class="product-grid"></div>
+        </div>
+      </section>
+
+      <section class="categories">
+        <div class="container">
+          <h2>Shop By Category</h2>
+          <div class="category-grid">
+            <div class="category-card"><img src="https://images.pexels.com/photos/325876/pexels-photo-325876.jpeg?auto=compress&cs=tinysrgb&w=400"><h3>Electronics</h3></div>
+            <div class="category-card"><img src="https://images.pexels.com/photos/297933/pexels-photo-297933.jpeg?auto=compress&cs=tinysrgb&w=400"><h3>Fashion</h3></div>
+            <div class="category-card"><img src="https://images.pexels.com/photos/1090638/pexels-photo-1090638.jpeg?auto=compress&cs=tinysrgb&w=400"><h3>Home &amp; Living</h3></div>
+            <div class="category-card"><img src="https://images.pexels.com/photos/2659939/pexels-photo-2659939.jpeg?auto=compress&cs=tinysrgb&w=400"><h3>Beauty</h3></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section">
+      <div class="products-section">
+        <div class="container">
+          <h1>Our Products</h1>
+          <div id="products-grid" class="product-grid"></div>
+          <div id="pagination" class="pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAILS -->
+    <section id="product-details" class="section">
+      <div class="product-details-section">
+        <div class="container">
+          <div id="product-details-content" class="product-details"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="section">
+      <div class="cart-section">
+        <div class="container">
+          <h1>Shopping Cart</h1>
+          <div id="cart-empty" class="cart-empty"><p>Your cart is empty</p><a href="#" class="btn-primary" onclick="showPage('products');return false">Continue Shopping</a></div>
+          <div id="cart-content" class="cart-content" style="display:none">
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-summary">
+              <h2>Order Summary</h2>
+              <div class="summary-row"><span>Subtotal:</span><span id="cart-subtotal">$0.00</span></div>
+              <div class="summary-row"><span>Shipping:</span><span>Free</span></div>
+              <div class="summary-row total"><span>Total:</span><span id="cart-total">$0.00</span></div>
+              <button class="btn-primary btn-checkout">Proceed to Checkout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="contact-section">
+        <div class="container">
+          <h1>Contact Us</h1>
+          <div class="contact-content">
+            <div class="contact-info">
+              <h2>Get in Touch</h2>
+              <p>Have questions? We'd love to hear from you.</p>
+              <div class="info-item"><h3>Email</h3><p>support@shopease.com</p></div>
+              <div class="info-item"><h3>Phone</h3><p>+1 (555) 123-4567</p></div>
+              <div class="info-item"><h3>Address</h3><p>123 Commerce Street<br>New York, NY 10001</p></div>
+            </div>
+            <div class="contact-form">
+              <form id="contact-form">
+                <div class="form-group"><label for="name">Name</label><input id="name" name="name" required></div>
+                <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+                <div class="form-group"><label for="subject">Subject</label><input id="subject" name="subject" required></div>
+                <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+                <button type="submit" class="btn-primary">Send Message</button>
+              </form>
+              <div id="form-success" class="form-message success">Thank you! Your message has been sent.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="section">
+      <div class="auth-section">
+        <div class="container">
+          <div class="auth-box">
+            <h1>Login</h1>
+            <form id="login-form">
+              <div class="form-group"><label for="login-email">Email</label><input type="email" id="login-email" required></div>
+              <div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" required></div>
+              <button type="submit" class="btn-primary btn-full">Login</button>
+              <div id="login-error" class="form-message error"></div>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register');return false">Register here</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register" class="section">
+      <div class="auth-section">
+        <div class="container">
+          <div class="auth-box">
+            <h1>Register</h1>
+            <form id="register-form">
+              <div class="form-group"><label for="register-name">Full Name</label><input type="text" id="register-name" required></div>
+              <div class="form-group"><label for="register-email">Email</label><input type="email" id="register-email" required></div>
+              <div class="form-group"><label for="register-password">Password</label><input type="password" id="register-password" required></div>
+              <div class="form-group"><label for="register-confirm">Confirm Password</label><input type="password" id="register-confirm" required></div>
+              <button type="submit" class="btn-primary btn-full">Register</button>
+              <div id="register-error" class="form-message error"></div>
+              <div id="register-success" class="form-message success"></div>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login');return false">Login here</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section"><h3>About ShopEase</h3><p>Your trusted online shopping destination for quality products at great prices.</p></div>
+        <div class="footer-section"><h3>Quick Links</h3><ul><li><a href="#" onclick="showPage('products');return false">Products</a></li><li><a href="#" onclick="showPage('contact');return false">Contact</a></li><li><a href="#" onclick="showPage('cart');return false">Cart</a></li></ul></div>
+        <div class="footer-section"><h3>Customer Service</h3><ul><li><a href="#">Help Center</a></li><li><a href="#">Returns</a></li><li><a href="#">Shipping Info</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 ShopEase. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
