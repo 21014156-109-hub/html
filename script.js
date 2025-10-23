@@ -483,7 +483,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
     emptyCartIfNotLoggedIn();
 });
 
-window.addToCart = tryAddToCart; // expose safe addToCart that respects login
 window.removeFromCart = removeFromCart;
 window.updateQuantity = updateQuantity;
 
