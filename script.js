@@ -197,11 +197,16 @@ function initBannerSlider(images) {
     }, 2000);
 }
 
+let isMovingBanner = false;
 function moveBanner(){
+    if(isMovingBanner) return; // Prevent recursion
     const track = document.querySelector('.banner-track');
     if(!track) return;
+    
+    isMovingBanner = true;
     const slideWidth = track.querySelector('.banner-slide') ? track.querySelector('.banner-slide').clientWidth : track.clientWidth;
     track.style.transform = `translateX(-${bannerIndex * slideWidth}px)`;
+    isMovingBanner = false;
 }
 
 function renderProducts(page = 1, category = null) {
@@ -462,34 +467,24 @@ function viewProduct(id){
     openSidebar();
 }
 
-initializeProducts();
-updateCartCount();
-handleContactForm();
-handleLogin();
-handleRegister();
-renderFeaturedProducts();
-// ensure products grid is populated immediately as well
-renderProducts(1);
-updateAddButtons();
-// ensure anonymous users do not retain cart items
-emptyCartIfNotLoggedIn();
-
-// Setup on DOM ready
+// Setup on DOM ready - all initialization should happen here
 document.addEventListener('DOMContentLoaded', ()=>{
+    initializeProducts();
+    handleContactForm();
+    handleLogin();
+    handleRegister();
     renderFeaturedProducts();
     renderProducts(1);
     updateCartCount();
     updateAddButtons();
     updateUserNav();
     bindCheckoutButtons();
+    // ensure anonymous users do not retain cart items
+    emptyCartIfNotLoggedIn();
 });
 
-window.addToCart = addToCart;
 window.removeFromCart = removeFromCart;
 window.updateQuantity = updateQuantity;
-// expose safe addToCart that respects login
-window.addToCart = tryAddToCart;
-window.renderProducts = (page)=>{ showPage('products'); renderProducts(page); };
 
 // adjust banner slide on resize to keep transform correct
 window.addEventListener('resize', ()=>{ moveBanner(); });
